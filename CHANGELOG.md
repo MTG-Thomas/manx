@@ -30,6 +30,8 @@ All notable changes to MANX are documented here (Keep a Changelog, semver from v
 ### Development
 
 - Add a fail-closed ggshield commit-history gate before local pushes and PRs.
+- Retire the local ggshield secret gate (`scripts/secret_gate.py`, `make secret-scan`,
+  `make pre-push`) by owner decision on 2026-12-02.
 
 
 - Require Go 1.27.2 to include the HTTP/TLS standard-library fixes identified by lifecycle CI.
