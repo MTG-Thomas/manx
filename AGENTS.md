@@ -46,6 +46,7 @@ duplicate its content here.
 
 The local ggshield secret gate was retired on 2026-12-02 by owner decision;
 secret protection now relies on GitHub secret scanning with push protection,
-branch protection and review (CI has no repository secret scan, only the
-release workflow's secret-shape scan of the built ISO). Agents must still never
-commit credentials.
+the GitGuardian GitHub App's pull-request check (not a required check), branch
+protection and review, and CI has no repository secret scan beyond the release
+workflow's secret-shape scan of the built ISO. Agents must still never commit
+credentials.
