@@ -3,8 +3,8 @@ module github.com/MTG-Thomas/manx
 go 1.27.3
 
 require (
-	github.com/charmbracelet/bubbletea v1.3.10
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/bubbletea v1.3.11
+	github.com/charmbracelet/lipgloss v1.1.1
 	golang.org/x/sys v0.50.0
 )
 
