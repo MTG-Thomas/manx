@@ -25,6 +25,7 @@ All notable changes to MANX are documented here (Keep a Changelog, semver from v
 
 ### Security
 
+- Require the Go 1.27.5 patch release for the net/http and net/http/internal/http2 security fixes (GO-2026-7052, GO-2026-7051, GO-2026-7049), and pin the govulncheck workflow to it.
 - Require the Go 1.27.3 patch release for the crypto/x509 security fix (GO-2026-6809).
 
 ### Development
