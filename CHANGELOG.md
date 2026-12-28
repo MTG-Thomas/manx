@@ -2,26 +2,9 @@
 
 All notable changes to MANX are documented here (Keep a Changelog, semver from v0).
 
-## [0.0.4] - 2026-10-04
-
-### Added
-- TUI polish: ASCII-cat header, **live status strip** (2 s ticker — UTC clock,
-  host, kernel, uptime, toolkit, net, audit-row count), **rotating motd
-  truths** (`t` bump), **audit-tail pane**, 5-line output viewport,
-  alt-screen rendering.
-- `docs/BENCH-REPORT-v0.0.4.md` (12/12 PASS).
-- `docs/VENDOR-RESTORE-KIT.md`: Cove/N-able restore-kit manifest — public
-  links where they exist, provenance where they don't (update-only installer
-  is console-derived), versions + SHA256s; Rule Zero stated;
-  licensed-test-device gap tracked internally, not as a public issue.
-
-### Changed
-- `actions.StatusSnapshot()` extracted as the single gatherer behind the
-  `status` verb and the TUI strip — one implementation, three views.
-- The net line prefers a non-loopback IPv4 interface (loopback is shown
-  honestly if it is all there is).
-
 ## [Unreleased]
+
+## [0.0.5] - 2026-12-28
 
 ### Security
 
@@ -38,6 +21,14 @@ All notable changes to MANX are documented here (Keep a Changelog, semver from v
 - Require Go 1.27.2 to include the HTTP/TLS standard-library fixes identified by lifecycle CI.
 
 ### Fixed
+- The release ISO now sets up the toolkit at boot. The published v0.0.3 and
+  v0.0.4 release ISOs lacked `sysrescue.d/10-manx-autorun.yaml`, so `/toolkit`
+  was never staged; only the bench variant had it, and only that was benched.
+- The ISO's driver scripts now come from the release commit. Earlier builds
+  reused copies staged in the build container.
+- `manx-iso/build/pve-build-release.sh` replaces the per-version build scripts:
+  it assembles both recipes from the release commit, compares every payload file
+  read back from the finished ISO, and refuses to overwrite a version.
 - Validate bench workflow inputs and pass them through environment variables so
   manual dispatch values cannot be evaluated as runner shell source.
 - Download the Dell DSU bootstrap into a root-owned private temporary directory,
@@ -70,6 +61,25 @@ All notable changes to MANX are documented here (Keep a Changelog, semver from v
   it reports honestly instead of printing success while running nothing.
   CI enforcement is unchanged — `govulncheck.yml` uses the action, not this
   target, and CONTRIBUTING already documents it as CI-enforced.
+
+## [0.0.4] - 2026-10-04
+
+### Added
+- TUI polish: ASCII-cat header, **live status strip** (2 s ticker — UTC clock,
+  host, kernel, uptime, toolkit, net, audit-row count), **rotating motd
+  truths** (`t` bump), **audit-tail pane**, 5-line output viewport,
+  alt-screen rendering.
+- `docs/BENCH-REPORT-v0.0.4.md` (12/12 PASS).
+- `docs/VENDOR-RESTORE-KIT.md`: Cove/N-able restore-kit manifest — public
+  links where they exist, provenance where they don't (update-only installer
+  is console-derived), versions + SHA256s; Rule Zero stated;
+  licensed-test-device gap tracked internally, not as a public issue.
+
+### Changed
+- `actions.StatusSnapshot()` extracted as the single gatherer behind the
+  `status` verb and the TUI strip — one implementation, three views.
+- The net line prefers a non-loopback IPv4 interface (loopback is shown
+  honestly if it is all there is).
 
 ## [0.0.3] - 2026-10-03
 
