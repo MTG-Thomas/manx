@@ -6,7 +6,7 @@ helpers. The Go binary (`manx`, `manx-tui`) is compiled into the ISO at build ti
 and is the Tier-2 view; both read/write the same state file (`/toolkit/out/`)
 and the same audit log (`/toolkit/out/audit.log`).
 
-The authoritative behavior lives in `bifrost-workspace/docs/rescue/MANX-SPEC.md`
+The authoritative behavior lives in `bifrost-workspace-legacy/docs/rescue/MANX-SPEC.md`
 §2.3, §8b, and §10.8. Scripts here must not re-implement logic that exists in
 `internal/actions/` — if a script grows beyond orchestration, port it.
 

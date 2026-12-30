@@ -48,5 +48,5 @@ sha256sum -c SHA256SUMS
   the spec's BENCH RULE `hard`).
 
 Full changelog and repo: see the repo `CHANGELOG.md` + the
-[`RESCUE-TOOLKIT-SPEC`](https://github.com/MTG-Thomas/bifrost-workspace/blob/main/docs/rescue/MANX-SPEC.md)
+[`RESCUE-TOOLKIT-SPEC`](https://github.com/MTG-Thomas/bifrost-workspace-legacy/blob/135db93af94e12148ae46cb9ace7bceb2456afef/docs/rescue/MANX-SPEC.md)
 (the design authority).

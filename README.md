@@ -5,8 +5,8 @@
 
 ## What this is
 
-`manx` is a *rescue* toolkit - the `bifrost-workspace`-side companion for the Fleetwide
-spec shipped at [`docs/rescue/MANX-SPEC.md`](https://github.com/MTG-Thomas/bifrost-workspace/blob/main/docs/rescue/MANX-SPEC.md).
+`manx` is a *rescue* toolkit - the `bifrost-workspace-legacy`-side companion for the Fleetwide
+spec shipped at [`docs/rescue/MANX-SPEC.md`](https://github.com/MTG-Thomas/bifrost-workspace-legacy/blob/135db93af94e12148ae46cb9ace7bceb2456afef/docs/rescue/MANX-SPEC.md).
 It gives every rescue capability (`collect`, `img-in/out/verify`, `mount-ro`, `hive-inspect/edit`,
 `bootstrap-drivers`, `net-up`, `mesh-up`, `channel-up`, `bringup-windows-vm`, `snapshot/rollback`, `status`)
 ONE implementation, and a single-name shell surface

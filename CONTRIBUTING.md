@@ -2,7 +2,7 @@
 
 ## Purpose of the repo (read once)
 
-MANX implements [`docs/rescue/MANX-SPEC.md`](https://github.com/MTG-Thomas/bifrost-workspace/blob/main/docs/rescue/MANX-SPEC.md)
+MANX implements [`docs/rescue/MANX-SPEC.md`](https://github.com/MTG-Thomas/bifrost-workspace-legacy/blob/135db93af94e12148ae46cb9ace7bceb2456afef/docs/rescue/MANX-SPEC.md)
 (SPEC REPO IS THE AUTHORITY; this repo implements and links back). Design discussions and
 spec changes belong in that repo as PRs (they are the lead / governance artifacts), and
 then an implementation PR follows in this repo. Neither repo duplicates design docs.
