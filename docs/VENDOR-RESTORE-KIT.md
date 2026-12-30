@@ -1,7 +1,7 @@
 # Vendor restore kit manifest (Cove Data Protection / N-able)
 
 Fetch-ladder documentation for the vendor restore binaries MANX uses per
-[`MANX-SPEC.md` §10.2b](https://github.com/MTG-Thomas/bifrost-workspace/blob/main/docs/rescue/MANX-SPEC.md)
+[`MANX-SPEC.md` §10.2b](https://github.com/MTG-Thomas/bifrost-workspace-legacy/blob/135db93af94e12148ae46cb9ace7bceb2456afef/docs/rescue/MANX-SPEC.md)
 (backup-restore sidecar; never read the `.cfs` format ourselves).
 
 **Rule Zero:** all retrieval and validation happens on MTG-owned bench/build

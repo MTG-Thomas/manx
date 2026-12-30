@@ -2,7 +2,7 @@
 title: Restricted recovery enrollment
 triggers: enrollment, pairing, offline synchronization
 first-verbs: session
-spec: https://github.com/MTG-Thomas/bifrost-workspace/pull/1239
+spec: https://github.com/MTG-Thomas/bifrost-workspace-legacy/pull/1239
 ---
 
 # Recovery enrollment

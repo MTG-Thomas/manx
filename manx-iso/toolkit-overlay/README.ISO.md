@@ -11,7 +11,7 @@
 #
 # The overlay scripts here are the ISO-side VIEW. Scripts must not re-implement
 # verbs - the action surface lives in the Go binary (`manx <verb>` command) and
-# the spec contract in bifrost-workspace docs/rescue/MANX-SPEC.md.
+# the spec contract in bifrost-workspace-legacy docs/rescue/MANX-SPEC.md.
 #
 # Nothing in this directory or in the ISO may contain secrets: the SKR contract
 # is enforced by the release CI's secrets scan (see SECURITY.md).
