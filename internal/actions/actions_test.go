@@ -55,13 +55,20 @@ func TestGate(t *testing.T) {
 func testGate(t *testing.T, action Action, view string) {
 	var calls int
 	var bodyErr error
-	action.Runs = func([]string) error {
-		calls++
-		return bodyErr
-	}
+	// Keep the full registry so a lookup can select the wrong metadata or handler.
 	reg := &Registry{}
-	if err := reg.Add(action); err != nil {
-		t.Fatal(err)
+	for _, entry := range Default().List() {
+		verb := entry.Verb
+		entry.Runs = func([]string) error {
+			if verb != action.Verb {
+				t.Fatalf("dispatched %q, want %q", verb, action.Verb)
+			}
+			calls++
+			return bodyErr
+		}
+		if err := reg.Add(entry); err != nil {
+			t.Fatal(err)
+		}
 	}
 	path := filepath.Join(t.TempDir(), "audit.log")
 	gate := reg.NewAuditor(path)
