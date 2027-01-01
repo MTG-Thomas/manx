@@ -10,6 +10,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"os"
 
 	"github.com/MTG-Thomas/manx/internal/actions"
@@ -20,6 +21,15 @@ const (
 )
 
 func main() {
+	// Discovery is a top-level query, never an argument to an action.
+	if len(os.Args) > 1 && os.Args[1] == "--check-danger" {
+		if err := checkDanger(actions.Default(), os.Args[2:], os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+		return
+	}
+
 	flag.Usage = usage
 	flag.Parse()
 
@@ -51,8 +61,26 @@ func main() {
 	}
 }
 
+// checkDanger reports registry metadata without invoking or auditing the verb.
+func checkDanger(reg *actions.Registry, args []string, out io.Writer) error {
+	if len(args) != 1 {
+		return fmt.Errorf("usage: manx --check-danger <action>")
+	}
+	a, ok := reg.Get(args[0])
+	if !ok {
+		return fmt.Errorf("unknown action %q", args[0])
+	}
+	result := "safe"
+	if a.Danger {
+		result = "danger"
+	}
+	_, err := fmt.Fprintln(out, result)
+	return err
+}
+
 func usage() {
 	fmt.Fprintln(os.Stderr, "usage: manx <action> [args...]")
+	fmt.Fprintln(os.Stderr, "       manx --check-danger <action>  (prints safe or danger without running it)")
 	fmt.Fprintln(os.Stderr, "")
 	fmt.Fprintln(os.Stderr, "actions (spec §10.8 parity contract):")
 	for _, a := range actions.Default().List() {
