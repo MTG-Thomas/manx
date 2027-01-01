@@ -4,6 +4,12 @@ All notable changes to MANX are documented here (Keep a Changelog, semver from v
 
 ## [Unreleased]
 
+### Development
+
+- Test confirmation, dispatch counts and audit rows for every registered action
+  with synthetic handlers. The gate tests no longer run host diagnostics or
+  depend on the imaging action remaining a placeholder.
+
 ### Fixed
 
 - The rescue menu now checks registry metadata with `manx --check-danger <action>`

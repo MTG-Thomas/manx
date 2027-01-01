@@ -2,7 +2,6 @@
 package actions
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -46,23 +45,6 @@ func TestDefaultAuditPathEnv(t *testing.T) {
 	t.Setenv("MANX_AUDIT", filepath.Join(dir, "a.log"))
 	if got := DefaultAuditPath(); got != filepath.Join(dir, "a.log") {
 		t.Fatalf("env override not honored: %q", got)
-	}
-}
-
-func TestRunViewWritesRowInView(t *testing.T) {
-	dir := t.TempDir()
-	auditPath := filepath.Join(dir, "audit.log")
-	gr := Default().NewAuditor(auditPath)
-	if err := gr.RunView("tui", "status", nil); err != nil {
-		t.Fatalf("status via tui: %v", err)
-	}
-	b, err := os.ReadFile(auditPath)
-	if err != nil {
-		t.Fatal(err)
-	}
-	row := strings.TrimSpace(string(b))
-	if !strings.Contains(row, `"view":"tui"`) {
-		t.Fatalf("row not tagged with tui view: %s", row)
 	}
 }
 
