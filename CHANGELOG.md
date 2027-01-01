@@ -4,6 +4,12 @@ All notable changes to MANX are documented here (Keep a Changelog, semver from v
 
 ## [Unreleased]
 
+### Fixed
+
+- The rescue menu now checks registry metadata with `manx --check-danger <action>`
+  before running an action once. It stops on lookup failure, asks for confirmation
+  only for destructive actions, and reports action and logging failures separately.
+
 ## [0.0.5] - 2026-12-28
 
 ### Security
